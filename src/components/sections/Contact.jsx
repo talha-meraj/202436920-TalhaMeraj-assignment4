@@ -132,7 +132,7 @@ export default function Contact() {
         }
     };
 
-    // Validate entire form and simulate asynchronous submission
+    // Validate entire form and submit via Web3Forms API
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -159,7 +159,32 @@ export default function Contact() {
         setFeedback(null);
 
         try {
-            await new Promise((resolve) => setTimeout(resolve, 950));
+            const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+            if (!accessKey) {
+                throw new Error('Contact form is not configured yet.');
+            }
+
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                },
+                body: JSON.stringify({
+                    access_key: accessKey,
+                    subject: `New Portfolio Message from ${formData.name.trim()}`,
+                    from_name: 'PortfolioWebsite',
+                    name: formData.name.trim(),
+                    email: formData.email.trim(),
+                    message: formData.message.trim(),
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || 'Submission failed.');
+            }
 
             // Success: reset form, clear draft, display confirmation
             setFormData({ name: '', email: '', message: '' });
@@ -174,10 +199,10 @@ export default function Contact() {
                 type: 'success',
                 text: 'Message received! Thank you for reaching out; I will respond promptly.',
             });
-        } catch {
+        } catch (err) {
             setFeedback({
                 type: 'error',
-                text: 'Network error: could not transmit your message. Please try again.',
+                text: err.message || 'Network error: could not transmit your message. Please try again.',
             });
         } finally {
             setIsSubmitting(false);

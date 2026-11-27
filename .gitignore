@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables 
+.env
+
+# Assignment 4 AI evidence
+*-ai-evidence.zip
+conversations/
+artifacts/
