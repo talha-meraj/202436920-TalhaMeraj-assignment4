@@ -80,17 +80,19 @@ export default function ProjectCard({ project, onOpen }) {
                             </div>
 
                             {/* GitHub Link */}
-                            <a
-                                href={project.repoUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.coverGithubBtn}
-                                title={`Open ${project.title} on GitHub`}
-                                aria-label={`Open ${project.title} source code on GitHub`}
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                <FaGithub aria-hidden="true" />
-                            </a>
+                            {project.repoUrl && (
+                                <a
+                                    href={project.repoUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={styles.coverGithubBtn}
+                                    title={`Open ${project.title} on GitHub`}
+                                    aria-label={`Open ${project.title} source code on GitHub`}
+                                    onClick={(e) => e.stopPropagation()}
+                                >
+                                    <FaGithub aria-hidden="true" />
+                                </a>
+                            )}
                         </div>
                     </div>
                 </div>

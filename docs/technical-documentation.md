@@ -2,7 +2,7 @@
 
 **Author:** Talha Meraj  
 **Student ID:** 202436920  
-**Technology Stack:** React 19, Vite, CSS Modules, GitHub REST API v3  
+**Technology Stack:** React 19, Vite, CSS Modules, GitHub REST API v3, Web3Forms API
 
 ---
 
@@ -25,7 +25,7 @@ The application is engineered as a modular, component-driven Single-Page Applica
 ## 2. Directory Structure
 
 ```text
-202436920-TalhaMeraj-assignment3/
+202436920-TalhaMeraj-assignment4/
 ├── docs/
 │   ├── ai-usage-report.md          # AI workflow logs, prompts, and verification record
 │   └── technical-documentation.md    # System architecture, API design, and performance audits
@@ -48,7 +48,7 @@ The application is engineered as a modular, component-driven Single-Page Applica
 │   │       ├── ProjectCard.jsx             # Interactive 3D hardcover book card
 │   │       ├── ProjectModal.jsx            # Detailed modal with live GitHub repository stats
 │   │       ├── SortInfoModal.jsx           # Accessible sort criteria explanation modal
-│   │       └── Contact.jsx                 # Validated form with draft auto-save
+│   │       └── Contact.jsx                 # Validated form, Web3Forms submission & draft auto-save
 │   ├── data/
 │   │   └── projectsData.js                 # Centralized project dataset with ISO 8601 dates
 │   ├── services/
@@ -179,7 +179,7 @@ const sortedProjects = useMemo(() => {
 
 ---
 
-## 6. Form Handling & Client-Side Draft Persistence (`Contact.jsx`)
+## 6. Form Handling, Web3Forms Delivery & Draft Persistence (`Contact.jsx`)
 
 ### 6.1 Validation Engine
 - **Name:** Minimum 2 characters, strictly matching `/^[a-zA-Z\s\-'.]+$/`.
@@ -189,10 +189,16 @@ const sortedProjects = useMemo(() => {
 
 ### 6.2 Draft Auto-Save Subsystem
 To protect against accidental tab closures or page reloads:
-- **Real-Time Storage Sync:** Form inputs (`name`, `email`, `message`) synchronize to `localStorage` (`contact-form-draft`) on every keystroke.
+- **Real-Time Storage Sync:** Form inputs (`name`, `email`, `message`) synchronize to `localStorage` (`portfolio-contact-draft-v1`) on every keystroke.
 - **Restoration Banner:** On mount, if a saved draft is detected, the form fields are pre-populated and an accessible notification banner is rendered:  
-  *"Restored unsaved message draft · [Discard]"*.
-- **Purge Lifecycle:** Clicking "Discard" purges `localStorage` and clears the form; submitting a valid message automatically removes the saved draft upon success.
+  *"Restored unsaved message draft from your last visit."* with a **Discard** action.
+- **Purge Lifecycle:** Clicking "Discard" purges `localStorage` and clears the form; submitting a valid message automatically removes the saved draft only after Web3Forms confirms delivery.
+
+### 6.3 Web3Forms API Integration & Environment Configuration
+- **Endpoint & Transport:** `handleSubmit` issues an asynchronous `POST` request to `https://api.web3forms.com/submit` with `Content-Type: application/json` and `Accept: application/json`.
+- **Environment Variable:** The public access key is read from `import.meta.env.VITE_WEB3FORMS_ACCESS_KEY` (stored locally in `.env.local`, excluded via `*.local` in `.gitignore`). If missing, submission fails fast with `"Contact form is not configured yet."`.
+- **Payload Structure:** Sends `access_key`, `subject` (`New Portfolio Message from <name>`), `from_name` (`"PortfolioWebsite"`), `name`, `email`, and `message` (with trimmed field values).
+- **Error & State Handling:** Validates both `response.ok` and `data.success`. On failure or network error, the form preserves user input and displays the error in the `feedback` banner; `isSubmitting` is always reset in `finally`.
 
 ---
 

@@ -239,16 +239,18 @@ export default function ProjectModal({
                     </div>
 
                     {/* Action Buttons */}
-                    <div className={styles.simpleModalFooter}>
-                        <a
-                            href={project.repoUrl || project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`${styles.simpleModalBtn} ${styles.primary}`}
-                        >
-                            <FaGithub aria-hidden="true" /> View on GitHub
-                        </a>
-                    </div>
+                    {hasRepo && (
+                        <div className={styles.simpleModalFooter}>
+                            <a
+                                href={project.repoUrl || project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`${styles.simpleModalBtn} ${styles.primary}`}
+                            >
+                                <FaGithub aria-hidden="true" /> View on GitHub
+                            </a>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

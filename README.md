@@ -2,6 +2,7 @@
 
 **Author:** Talha Meraj  
 **Student ID:** 202436920  
+**Live Deployment Link:** https://talha-meraj.github.io/portfolio/
 
 ---
 
@@ -51,10 +52,11 @@ The site is built from scratch as a clean, responsive single-page application. R
 - **Scroll-Spy:** Highlights the active navigation link based on the currently visible section.
 - **Time-Based Greeting:** Detects the visitor's local system time to display a personalized greeting (*"Good Morning"*, *"Good Afternoon"*, or *"Good Evening"*).
 
-### Contact Form with Validation & Draft Auto-Save
-- Fields for visitor name, email address, and message with real-time validation (email format, valid name characters, and a 10–500 character boundary counter).
+### Contact Form with Web3Forms Delivery, Validation & Draft Auto-Save
+- **Live Email Delivery:** Submits messages asynchronously to the **Web3Forms API** (`https://api.web3forms.com/submit`) using an environment-configured access key, delivering visitor inquiries directly to your inbox without a custom backend.
+- **Input Validation:** Fields for visitor name, email address, and message with real-time validation (email format, valid name characters, and a 10–500 character boundary counter).
 - **Draft Auto-Save:** Form inputs automatically synchronize to `localStorage` as you type. If the browser is refreshed or closed unexpectedly, an alert banner allows the visitor to restore their drafted message or discard it.
-- **Status Feedback:** Clear inline validation messages and submission confirmation alerts.
+- **Status Feedback:** Clear inline validation messages and live submission success/error confirmation alerts.
 
 ---
 
@@ -66,13 +68,14 @@ The site is built from scratch as a clean, responsive single-page application. R
 - **GitHub REST API v3:** Real-time repository metrics and language breakdowns.
 - **React Icons (FontAwesome 6):** Vector iconography.
 - **Google Fonts:** Montserrat (display headers) and Open Sans (body text).
+- **Web3Forms API:** Serverless contact form submission and email delivery.
 
 ---
 
 ## 4. Project Structure
 
 ```text
-202436920-TalhaMeraj-assignment3/
+202436920-TalhaMeraj-assignment4/
 ├── docs/
 │   ├── ai-usage-report.md          # AI development logs and prompts
 │   └── technical-documentation.md    # System architecture and technical reference
@@ -95,7 +98,7 @@ The site is built from scratch as a clean, responsive single-page application. R
 │   │       ├── ProjectCard.jsx             # 3D interactive book component
 │   │       ├── ProjectModal.jsx            # Project modal with live GitHub statistics
 │   │       ├── SortInfoModal.jsx           # Sort criteria explanation modal
-│   │       └── Contact.jsx                 # Validated contact form with draft auto-save
+│   │       └── Contact.jsx                 # Validated contact form, Web3Forms API & draft auto-save
 │   ├── data/
 │   │   └── projectsData.js                 # Project catalog and metadata
 │   ├── services/
@@ -121,7 +124,7 @@ The site is built from scratch as a clean, responsive single-page application. R
 
 1. Navigate to the project directory:
    ```bash
-   cd 202436920-TalhaMeraj-assignment3
+   cd 202436920-TalhaMeraj-assignment4
    ```
 
 2. Install dependencies:
@@ -129,12 +132,17 @@ The site is built from scratch as a clean, responsive single-page application. R
    npm install
    ```
 
-3. Start the local development server:
+3. Configure Web3Forms environment variables by creating a `.env.local` file in the project root (ignored by Git):
+   ```env
+   VITE_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key
+   ```
+
+4. Start the local development server:
    ```bash
    npm run dev
    ```
 
-4. Open the development URL in your browser (typically `http://localhost:5173/`).
+5. Open the development URL in your browser (typically `http://localhost:5173/`).
 
 ### Verification & Production Scripts
 
